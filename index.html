@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,300..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=Anek+Bangla:wdth,wght@75..125,300..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
@@ -20,6 +20,7 @@
       <span>AVNIK <em>Solution</em></span>
     </a>
     <nav class="nav__links" aria-label="Main">
+      <span class="nav__pill" aria-hidden="true"></span>
       <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#work" data-i18n="nav.work">Work</a>
       <a href="#process" data-i18n="nav.process">Process</a>
@@ -42,14 +43,10 @@
           <div class="hero__deck" id="heroDeck" aria-hidden="true"></div>
           <div class="hero__frame" id="heroFrame">
             <!-- Intro video. Mobile gets the lighter 540p file. Original is kept in /media-src (not deployed). -->
-            <video id="heroVideo" muted loop playsinline preload="auto" poster="/video/hero-poster.jpg" data-i18n-aria="hero.videoLabel" aria-label="AVNIK Solution intro video">
+            <video id="heroVideo" muted autoplay loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" poster="/video/hero-poster.jpg" data-i18n-aria="hero.videoLabel" aria-label="AVNIK Solution intro video">
               <source src="/video/hero-540.mp4" type="video/mp4" media="(max-width: 760px)" />
               <source src="/video/hero-720.mp4" type="video/mp4" />
             </video>
-            <button class="hero__sound" id="heroSound" type="button">
-              <span class="hero__sound-icon" aria-hidden="true"></span>
-              <span data-i18n="hero.watch">Watch with sound</span>
-            </button>
           </div>
         </div>
         <div class="hero__copy">
@@ -89,23 +86,13 @@
       </div>
     </section>
 
-    <!-- SERVICES -->
+    <!-- SERVICES (cards are built from SERVICES in src/config.js) -->
     <section class="services" id="services" aria-labelledby="servicesTitle">
-      <h2 class="h2" id="servicesTitle" data-i18n="services.title">What we make</h2>
-      <div class="services__list">
-        <article class="service">
-          <h3 data-i18n="services.s1.t">Ad content</h3>
-          <p data-i18n="services.s1.d">Short ads for Facebook, Instagram and TikTok, scripted around one clear reason to buy.</p>
-        </article>
-        <article class="service">
-          <h3 data-i18n="services.s2.t">Video editing</h3>
-          <p data-i18n="services.s2.d">Send raw footage. We cut, color, caption and add sound so people keep watching past the first three seconds.</p>
-        </article>
-        <article class="service">
-          <h3 data-i18n="services.s3.t">Landing pages</h3>
-          <p data-i18n="services.s3.d">A fast one-page site with your offer, proof and an order or WhatsApp button, built to match your ad.</p>
-        </article>
+      <div class="services__head">
+        <h2 class="h2" id="servicesTitle" data-i18n="services.title">What we make</h2>
+        <p class="services__intro" data-i18n="services.intro">Everything a small brand needs to sell online, made by one team. We add new services as we grow.</p>
       </div>
+      <div class="services__grid" id="servicesGrid"></div>
     </section>
 
     <!-- COMPARE -->
@@ -234,11 +221,11 @@
     <!-- TEAM -->
     <section class="team" aria-labelledby="teamTitle">
       <h2 class="h2" id="teamTitle" data-i18n="team.title">Who you'll work with</h2>
-      <!-- To use real photos: put files in /public/team/ and change each src below (portrait 4:5 works best). -->
+      <!-- To use real photos: put files in /public/team/ and change each src below (square photos, face centred, about 480px). -->
       <div class="team__list">
         <article class="member">
           <div class="member__photo">
-            <img src="/team/placeholder.svg" alt="Avik Shaha" width="480" height="600" loading="lazy" />
+            <img src="/team/avik.jpg" alt="Avik Shaha" width="480" height="480" loading="lazy" />
           </div>
           <div>
             <h3>Avik Shaha</h3>
@@ -247,7 +234,7 @@
         </article>
         <article class="member">
           <div class="member__photo">
-            <img src="/team/placeholder.svg" alt="Anik Biswas" width="480" height="600" loading="lazy" />
+            <img src="/team/anik.jpg" alt="Anik Biswas" width="480" height="480" loading="lazy" />
           </div>
           <div>
             <h3>Anik Biswas</h3>
@@ -264,57 +251,62 @@
           <h2 class="contact__title" id="contactTitle" data-i18n="contact.title">Tell us what you sell</h2>
           <p class="contact__sub" data-i18n="contact.sub">Send a message with your product and a link to your page. We'll suggest a package that fits.</p>
           <ul class="contact__ways">
-            <li><a class="btn js-wa" href="#" data-i18n="cta.whatsapp">Message us on WhatsApp</a></li>
-            <li><a class="link" href="mailto:avnikdigital@gmail.com">avnikdigital@gmail.com</a></li>
-            <li><a class="link" href="https://www.facebook.com/share/1E16KE7h4B/" target="_blank" rel="noopener" data-i18n="contact.fb">Facebook page</a></li>
+            <li>
+              <a class="way way--wa js-wa" href="#">
+                <span class="way__logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path class="wa-bubble" d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z"/><path class="wa-phone" d="M8.9 7.6c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2.1.4 0 .6l-.4.5c-.1.2-.2.3 0 .6.5.8 1.1 1.4 1.9 1.9.3.2.4.1.6 0l.5-.6c.2-.2.3-.2.6-.1l1.6.8c.3.1.4.2.4.4 0 .5-.1 1.1-.6 1.5-.5.4-1.2.7-1.9.6-1.1-.2-2.5-.8-3.8-2.1s-1.9-2.7-2.1-3.7c-.1-.8.2-1.4.6-1.7z"/></svg>
+                </span>
+                <span class="way__text"><span class="way__name">WhatsApp</span><span class="way__value" data-i18n="contact.wa.v">Chat with us</span></span>
+                <svg class="way__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="way way--mail" href="mailto:avnikdigital@gmail.com">
+                <span class="way__logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path class="gm-blue" d="M3 8v9.5c0 .8.7 1.5 1.5 1.5H7v-7.2z"/><path class="gm-green" d="M17 11.8V19h2.5c.8 0 1.5-.7 1.5-1.5V8z"/><path class="gm-red" d="M7 11.8V19h0V11.8L12 15.5l5-3.7V6.5L12 10.2 7 6.5z"/><path class="gm-yellow" d="M17 6.5v5.3L21 8.8V7.2c0-1.6-1.8-2.5-3-1.5z"/><path class="gm-dark" d="M3 7.2v1.6l4 3V6.5l-1-.8C4.8 4.7 3 5.6 3 7.2z"/></svg>
+                </span>
+                <span class="way__text"><span class="way__name" data-i18n="form.email">Email</span><span class="way__value">avnikdigital@gmail.com</span></span>
+                <svg class="way__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="way way--fb" href="https://www.facebook.com/share/1E16KE7h4B/" target="_blank" rel="noopener">
+                <span class="way__logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M13.4 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.4-1.4h1.6V5.1c-.3 0-1.2-.1-2.3-.1-2.2 0-3.8 1.4-3.8 3.9v2.1H7.8v2.9h2.5V21z"/></svg>
+                </span>
+                <span class="way__text"><span class="way__name">Facebook</span><span class="way__value" data-i18n="contact.fb.v">AVNIK Solution page</span></span>
+                <svg class="way__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </li>
           </ul>
         </div>
 
         <form class="form" id="contactForm" novalidate>
-          <div class="form__row">
-            <div class="field">
-              <label for="f-name" data-i18n="form.name">Your name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required />
-              <p class="field__err" id="f-name-err" data-err="form.err.name"></p>
-            </div>
-            <div class="field">
-              <label for="f-brand" data-i18n="form.brand">Brand or page name</label>
-              <input id="f-brand" name="brand" type="text" autocomplete="organization" />
-            </div>
+          <div class="field">
+            <label for="f-name" data-i18n="form.name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required />
+            <p class="field__err" id="f-name-err" data-err="form.err.name"></p>
           </div>
           <div class="form__row">
             <div class="field">
-              <label for="f-email" data-i18n="form.email">Email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" />
-              <p class="field__err" id="f-email-err" data-err="form.err.contact"></p>
+              <label for="f-email" data-i18n="form.email2">Your email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@mail.com" />
+              <p class="field__err" id="f-email-err" data-err="form.err.email"></p>
             </div>
             <div class="field">
-              <label for="f-phone" data-i18n="form.phone">WhatsApp or phone</label>
-              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+              <label for="f-phone" data-i18n="form.phone">Phone or WhatsApp number</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required data-i18n-ph="form.phone.ph" placeholder="01XXXXXXXXX" />
+              <p class="field__err" id="f-phone-err" data-err="form.err.phone"></p>
             </div>
           </div>
-          <fieldset class="field field--chips">
+          <fieldset class="field">
             <legend data-i18n="form.service">What do you need?</legend>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="service" value="Ad content" /><span data-i18n="services.s1.t">Ad content</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="Video editing" /><span data-i18n="services.s2.t">Video editing</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="Landing page" /><span data-i18n="services.s3.t">Landing pages</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="Not sure yet" /><span data-i18n="form.unsure">Not sure yet</span></label>
-            </div>
+            <!-- Options are built from SERVICES in src/config.js, plus "Not sure yet" -->
+            <div class="chips" id="serviceChips"></div>
           </fieldset>
           <div class="field">
-            <label for="f-budget" data-i18n="form.budget">Budget</label>
-            <select id="f-budget" name="budget">
-              <option value="" data-i18n="form.budget.0">Choose a range</option>
-              <option value="Starter (5,000-8,000 BDT)" data-i18n="form.budget.1">Starter · ৳5,000–8,000</option>
-              <option value="Growth (15,000-22,000 BDT)" data-i18n="form.budget.2">Growth · ৳15,000–22,000</option>
-              <option value="Scale (25,000-35,000 BDT/month)" data-i18n="form.budget.3">Scale · ৳25,000–35,000/month</option>
-              <option value="Custom / foreign client" data-i18n="form.budget.4">Something else</option>
-            </select>
-          </div>
-          <div class="field">
             <label for="f-msg" data-i18n="form.msg">About your project</label>
-            <textarea id="f-msg" name="message" rows="4" required data-i18n-ph="form.msg.ph" placeholder="What you sell, who buys it, and a link to your page"></textarea>
+            <textarea id="f-msg" name="message" rows="3" required data-i18n-ph="form.msg.ph" placeholder="What you sell, who buys it, and a link to your page"></textarea>
             <p class="field__err" id="f-msg-err" data-err="form.err.msg"></p>
           </div>
           <div class="form__foot">
@@ -325,6 +317,19 @@
       </div>
     </section>
   </main>
+
+  <!-- Work video player, opened by clicking a card in the wheel -->
+  <dialog class="player" id="player" aria-labelledby="playerTitle">
+    <div class="player__box">
+      <div class="player__bar">
+        <h2 class="player__title" id="playerTitle"></h2>
+        <button class="player__close" type="button" id="playerClose" data-i18n-aria="player.close" aria-label="Close video">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <video class="player__video" id="playerVideo" controls playsinline preload="none"></video>
+    </div>
+  </dialog>
 
   <footer class="footer">
     <div class="footer__brand">

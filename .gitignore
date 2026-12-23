@@ -10,3 +10,6 @@ reference
 media-src
 
 .DS_Store
+
+# originals of the owner photos (cropped copies live in public/team)
+public/owner profile images

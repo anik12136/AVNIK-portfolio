@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { applyLang, getLang, t } from './i18n.js';
-import { WHATSAPP, WORK } from './config.js';
+import { WHATSAPP, WORK, SERVICES } from './config.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,23 +17,114 @@ function makeCard(item, extraClass = '') {
   const media = item.thumb
     ? `<img class="card__img" src="${item.thumb}" alt="" loading="lazy" />`
     : `<div class="card__art"><span class="card__play"></span></div>`;
-  const video = item.video
-    ? `<video class="card__video" src="${item.video}" muted loop playsinline preload="none"></video>`
-    : '';
-  el.innerHTML = `${media}${video}
+  el.innerHTML = `${media}
     ${item.thumb ? '' : '<span class="card__tag" data-i18n="card.sample"></span>'}
     <figcaption class="card__label"><span data-en="${item.en}" data-bn="${item.bn}">${item.en}</span><small>${item.len}</small></figcaption>`;
-  if (item.video) {
-    const v = el.querySelector('video');
-    el.addEventListener('mouseenter', () => v.play().catch(() => {}));
-    el.addEventListener('mouseleave', () => v.pause());
-  }
   return el;
 }
+
+/* ---------- Services (built from SERVICES in config.js) ---------- */
+const ICONS = {
+  megaphone: 'M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12',
+  film: 'M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 8l2-4h14l-2 4M10 4L8 8M15 4l-2 4M10 11.5v5l4.5-2.5z',
+  layout: 'M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 9h18M7 13h6M7 16h4M15 13h3v4h-3z',
+  camera: 'M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7',
+  palette: 'M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8.5-9-8.5zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01',
+  code: 'M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14',
+  chart: 'M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6',
+  sparkles: 'M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8zM19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z',
+  phone: 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',
+  plus: 'M12 5v14M5 12h14',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+};
+const icon = (name, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name] || ICONS.sparkles}"/></svg>`;
+const esc = (str) => String(str).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+function renderServices(lang) {
+  const grid = document.getElementById('servicesGrid');
+  const cards = SERVICES.map((sv) => {
+    const tx = sv[lang] || sv.en;
+    return `<article class="svc" style="--a:${sv.hue}">
+      ${icon(sv.icon, 'svc__mark')}
+      <div class="svc__icon">${icon(sv.icon)}</div>
+      <h3 class="svc__title">${esc(tx.title)}</h3>
+      <p class="svc__desc">${esc(tx.desc)}</p>
+      <ul class="svc__tags">${(tx.items || []).map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
+      <a class="svc__cta" href="#contact" data-service="${esc(sv.en.title)}">${esc(t('services.ask', lang))}${icon('arrow')}</a>
+    </article>`;
+  });
+  cards.push(`<article class="svc svc--more" style="--a:262">
+      <div class="svc__icon">${icon('plus')}</div>
+      <h3 class="svc__title">${esc(t('services.more.t', lang))}</h3>
+      <p class="svc__desc">${esc(t('services.more.d', lang))}</p>
+      <a class="svc__cta" href="#contact" data-service="Not sure yet">${esc(t('services.more.cta', lang))}${icon('arrow')}</a>
+    </article>`);
+  grid.innerHTML = cards.join('');
+
+  /* Contact form options: one chip per service, plus "Not sure yet". Ticks survive a language switch. */
+  const chips = document.getElementById('serviceChips');
+  const picked = new Set([...chips.querySelectorAll('input:checked')].map((i) => i.value));
+  const opts = SERVICES.map((sv) => ({ value: sv.en.title, label: (sv[lang] || sv.en).title }));
+  opts.push({ value: 'Not sure yet', label: t('form.unsure', lang) });
+  chips.innerHTML = opts.map((o) => `<label class="chip"><input type="checkbox" name="service" value="${esc(o.value)}"${picked.has(o.value) ? ' checked' : ''} /><span>${esc(o.label)}</span></label>`).join('');
+}
+
+
+/* Card light follows the cursor */
+document.getElementById('servicesGrid').addEventListener('pointermove', (e) => {
+  const card = e.target.closest('.svc');
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  card.style.setProperty('--my', `${e.clientY - r.top}px`);
+});
+/* "Ask about this service": remember it for the message, then go to the form */
+document.getElementById('servicesGrid').addEventListener('click', (e) => {
+  const cta = e.target.closest('.svc__cta');
+  if (!cta) return;
+  e.preventDefault();
+  const chip = [...document.querySelectorAll('#serviceChips input')].find((i) => i.value === cta.dataset.service);
+  if (chip) chip.checked = true;
+  const contact = document.getElementById('contact');
+  if (lenisRef) lenisRef.scrollTo(contact, { offset: -20, duration: 1.4, easing: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) }); else contact.scrollIntoView({ behavior: 'smooth' });
+});
+
+/* ---------- Work video player ---------- */
+const player = document.getElementById('player');
+const playerVideo = document.getElementById('playerVideo');
+const playerTitle = document.getElementById('playerTitle');
+let lenisRef = null;
+function openPlayer(item) {
+  const lang = document.documentElement.lang;
+  playerTitle.textContent = item[lang] || item.en;
+  playerVideo.src = item.video;
+  if (item.thumb) playerVideo.poster = item.thumb; else playerVideo.removeAttribute('poster');
+  player.showModal();
+  lenisRef?.stop();
+  playerVideo.muted = false;
+  // If the browser blocks sound, play muted; the visitor can unmute from the controls
+  playerVideo.play().catch(() => { playerVideo.muted = true; playerVideo.play().catch(() => {}); });
+}
+function closePlayer() {
+  if (player.open) player.close();
+}
+player.addEventListener('close', () => {
+  playerVideo.pause();
+  playerVideo.removeAttribute('src');
+  playerVideo.load();
+  lenisRef?.start();
+});
+document.getElementById('playerClose').addEventListener('click', closePlayer);
+/* Click on the dark backdrop (outside the video box) closes it */
+player.addEventListener('click', (e) => { if (e.target === player) closePlayer(); });
 
 function refreshCardLabels(lang) {
   document.querySelectorAll('.card__label span[data-en]').forEach((s) => {
     s.textContent = s.dataset[lang];
+  });
+  document.querySelectorAll('.card--playable').forEach((c) => {
+    const name = c.querySelector('.card__label span').textContent;
+    c.setAttribute('aria-label', `${t('player.play', lang)}: ${name}`);
   });
 }
 
@@ -42,7 +133,43 @@ const heroPick = [2, 0];
 const heroCards = heroPick.map((i) => heroDeck.appendChild(makeCard(WORK[i])));
 
 const stage = $('#wheelStage');
-const wheelCards = WORK.slice(0, 6).map((w) => stage.appendChild(makeCard(w, 'card--wheel')));
+const wheelItems = WORK.slice(0, 6);
+const wheelCards = wheelItems.map((w) => stage.appendChild(makeCard(w, 'card--wheel')));
+
+/* Wheel cards open their video in the player */
+wheelCards.forEach((card, i) => {
+  if (!wheelItems[i].video) return;
+  card.classList.add('card--playable');
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  const open = () => openPlayer(wheelItems[i]);
+  card.addEventListener('click', open);
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+  });
+});
+
+/* Hover / keyboard focus: the card grows smoothly in place.
+   GSAP owns each card's transform (position on the wheel), so the zoom is a GSAP scale tween, not CSS. */
+const liftDur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.5;
+wheelCards.forEach((card) => {
+  let base = 1;
+  const lift = () => {
+    if (card.classList.contains('is-lift')) return;
+    base = gsap.getProperty(card, 'scale');
+    card.classList.add('is-lift');
+    gsap.to(card, { scale: base * 1.12, duration: liftDur, ease: 'power3.out', overwrite: false });
+  };
+  const drop = () => {
+    if (!card.classList.contains('is-lift')) return;
+    card.classList.remove('is-lift');
+    gsap.to(card, { scale: base, duration: liftDur, ease: 'power3.out', overwrite: false });
+  };
+  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') lift(); });
+  card.addEventListener('pointerleave', drop);
+  card.addEventListener('focus', () => { if (card.matches(':focus-visible')) lift(); });
+  card.addEventListener('blur', drop);
+});
 
 const floatWrap = $('#statementFloat');
 const floatCards = [4, 3, 5, 7, 1].map((i, n) => floatWrap.appendChild(makeCard(WORK[i], `card--float f${n}`)));
@@ -52,6 +179,7 @@ let lang = getLang();
 function setLang(next) {
   lang = next;
   applyLang(lang);
+  renderServices(lang);
   refreshCardLabels(lang);
   splitStatement();
   ScrollTrigger.refresh();
@@ -129,17 +257,25 @@ if (reduceMotion) {
 } else {
   /* ---------- Smooth scroll ---------- */
   const lenis = new Lenis({ lerp: 0.1 });
+  lenisRef = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
     a.addEventListener('click', (e) => {
       const id = a.getAttribute('href');
-      if (id.length < 2 || a.classList.contains('js-wa')) return;
-      const target = document.querySelector(id);
-      if (!target) return;
+      if (id.length < 2 || a.classList.contains('js-wa') || a.classList.contains('svc__cta')) return;
+      const target = id === '#top' ? 0 : document.querySelector(id); // #top is the fixed nav, so go to 0
+      if (target === null) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: -20 });
+      // Eased glide: longer jumps take a little longer (0.9s to 1.8s), never a sudden jump
+      const to = target === 0 ? 0 : target.getBoundingClientRect().top + window.scrollY;
+      const distance = Math.abs(to - window.scrollY);
+      lenis.scrollTo(target, {
+        offset: target === 0 ? 0 : -20,
+        duration: Math.min(1.8, Math.max(0.9, distance / 3000)),
+        easing: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+      });
     });
   });
 
@@ -170,16 +306,20 @@ if (reduceMotion) {
   const wheelTl = gsap.timeline({
     defaults: { ease: 'power2.inOut' },
     scrollTrigger: {
-      trigger: '.wheel', start: 'top top', end: '+=220%', scrub: 0.8, pin: '.wheel__pin',
+      // shorter on phones, so the wheel finishes without a long empty scroll
+      trigger: '.wheel', start: 'top top', end: () => (innerWidth <= 560 ? '+=160%' : '+=220%'), scrub: 0.8, pin: '.wheel__pin',
       invalidateOnRefresh: true,
     },
   });
+  // On phones the title is already on screen when the section arrives; on wider screens it rises in
+  if (!matchMedia('(max-width: 560px)').matches) {
+    wheelTl
+      .from('.wheel__title', { yPercent: 60, opacity: 0, duration: 0.5 })
+      .from('.wheel__side', { opacity: 0, duration: 0.4 }, '<');
+  }
   wheelTl
-    .from('.wheel__title', { yPercent: 60, opacity: 0, duration: 0.5 })
-    .from('.wheel__side', { opacity: 0, duration: 0.4 }, '<')
     .to(wheelCards, { x: (i) => fanPos(i).x, y: (i) => fanPos(i).y, rotation: (i) => fanPos(i).rotation, scale: 0.95, duration: 1, stagger: 0.03 })
     .to(wheelCards, { x: (i) => ringPos(i).x, y: (i) => ringPos(i).y, rotation: (i) => ringPos(i).rotation, scale: 1, duration: 1.2, stagger: 0.03 })
-    .to('.wheel__title', { scale: () => (window.innerWidth < 700 ? 0.9 : 0.62), transformOrigin: '50% 0%', duration: 1 }, '<')
     .to('.wheel__hub', { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.6)' }, '-=0.5')
     .to(stage, { rotation: 22, duration: 1, ease: 'none' })
     .to('.wheel__hub', { rotation: -22, duration: 1, ease: 'none' }, '<')
@@ -234,6 +374,12 @@ if (reduceMotion) {
     });
   });
 
+  /* Service cards rise in together when the grid comes into view */
+  gsap.from('#servicesGrid .svc', {
+    y: 60, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out',
+    scrollTrigger: { trigger: '#servicesGrid', start: 'top 80%' },
+  });
+
   /* Section titles reveal on entry (one simple pattern, used for headings only) */
   gsap.utils.toArray('.h2').forEach((h) => {
     gsap.from(h, { yPercent: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 85%' } });
@@ -243,30 +389,13 @@ if (reduceMotion) {
 }
 
 /* ---------- Hero intro video ----------
-   Plays muted on a loop. The button restarts it with sound, full screen where the browser allows. */
+   Silent background loop: always muted, not clickable, no controls. */
 const heroVideo = $('#heroVideo');
-const heroSound = $('#heroSound');
-if (!reduceMotion) heroVideo.play().catch(() => {});
-const isFull = () => document.fullscreenElement || document.webkitFullscreenElement;
-heroSound.addEventListener('click', () => {
-  heroVideo.currentTime = 0;
-  heroVideo.muted = false;
-  // If the browser refuses sound, keep the loop going muted rather than freezing it
-  heroVideo.play().catch(() => { heroVideo.muted = true; heroVideo.play().catch(() => {}); });
-  if (heroVideo.requestFullscreen) heroVideo.requestFullscreen().catch(() => {});
-  else if (heroVideo.webkitEnterFullscreen) heroVideo.webkitEnterFullscreen();
-});
-const backToMuted = () => {
-  if (isFull()) return;
-  heroVideo.muted = true;
-  if (reduceMotion) heroVideo.pause(); else heroVideo.play().catch(() => {});
-};
-document.addEventListener('fullscreenchange', backToMuted);
-document.addEventListener('webkitfullscreenchange', backToMuted);
-heroVideo.addEventListener('webkitendfullscreen', backToMuted);
+heroVideo.muted = true;
+if (!reduceMotion) heroVideo.play().catch(() => {}); else heroVideo.removeAttribute('autoplay');
 /* Pause the muted loop while it is off screen, to save battery and data */
 new IntersectionObserver(([entry]) => {
-  if (!heroVideo.muted || reduceMotion) return;
+  if (reduceMotion) return;
   if (entry.isIntersecting) heroVideo.play().catch(() => {}); else heroVideo.pause();
 }).observe(heroVideo);
 
@@ -289,24 +418,23 @@ form.addEventListener('submit', (e) => {
   const name = f.name.value.trim();
   const email = f.email.value.trim();
   const phone = f.phone.value.trim();
-  const msg = f.message.value.trim();
-  const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  const contactOk = (email && emailOk) || phone.replace(/\D/g, '').length >= 7;
+  const message = f.message.value.trim();
+  const services = [...form.querySelectorAll('input[name="service"]:checked')].map((i) => i.value);
   showErr(f.name, name ? '' : 'form.err.name');
-  showErr(f.email, contactOk ? '' : 'form.err.contact');
-  showErr(f.message, msg ? '' : 'form.err.msg');
+  showErr(f.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'form.err.email');
+  showErr(f.phone, phone.replace(/\D/g, '').length >= 7 ? '' : 'form.err.phone');
+  showErr(f.message, message ? '' : 'form.err.msg');
   const firstBad = form.querySelector('[aria-invalid="true"]');
   if (firstBad) { firstBad.focus(); status.textContent = ''; return; }
 
-  const services = [...form.querySelectorAll('input[name="service"]:checked')].map((c) => c.value).join(', ');
   const body = [
     `Name: ${name}`,
-    f.brand.value.trim() && `Brand: ${f.brand.value.trim()}`,
-    email && `Email: ${email}`,
-    phone && `Phone: ${phone}`,
-    services && `Needs: ${services}`,
-    f.budget.value && `Budget: ${f.budget.value}`,
-  ].filter(Boolean).join('\n') + `\n\n${msg}`;
+    `Email: ${email}`,
+    `Phone/WhatsApp: ${phone}`,
+    services.length && `Needs: ${services.join(', ')}`,
+    '',
+    message,
+  ].filter((line) => line !== 0).join('\n');
 
   if (WHATSAPP) {
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
@@ -319,11 +447,57 @@ form.addEventListener('submit', (e) => {
   status.classList.add('ok');
 });
 ['name', 'email', 'phone', 'message'].forEach((n) => {
-  form.elements[n].addEventListener('input', () => {
-    const input = n === 'phone' ? form.elements.email : form.elements[n];
+  const input = form.elements[n];
+  input.addEventListener('input', () => {
     if (input.getAttribute('aria-invalid') === 'true') showErr(input, '');
   });
 });
+
+/* Nav: the link of the section on screen gets the glass pill */
+const navLinks = [...document.querySelectorAll('.nav__links a')];
+const navPill = $('.nav__pill');
+const navSections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+let navCurrent = null;
+function placePill() {
+  const link = navLinks.find((a) => a.hash === `#${navCurrent}`);
+  if (!link) { navPill.classList.remove('on'); return; }
+  const appearing = !navPill.classList.contains('on');
+  if (appearing) navPill.classList.add('snap'); // first show: fade in at the link, don't slide from the left edge
+  navPill.style.setProperty('--x', `${link.offsetLeft}px`);
+  navPill.style.setProperty('--w', `${link.offsetWidth}px`);
+  if (appearing) { void navPill.offsetWidth; navPill.classList.remove('snap'); navPill.classList.add('on'); }
+}
+function updateActiveNav() {
+  const line = innerHeight * 0.45;
+  const hit = navSections.find((s) => { const r = s.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
+  const id = hit ? hit.id : null;
+  if (id === navCurrent) return;
+  navCurrent = id;
+  navLinks.forEach((a) => (a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  placePill();
+}
+let navTick = false;
+window.addEventListener('scroll', () => {
+  if (navTick) return;
+  navTick = true;
+  requestAnimationFrame(() => { navTick = false; updateActiveNav(); });
+}, { passive: true });
+// link widths change with the language, the web font and the window size
+new ResizeObserver(placePill).observe($('.nav__links'));
+navLinks.forEach((a) => new ResizeObserver(placePill).observe(a));
+updateActiveNav();
+// Below 961px the links leave the top bar and become a tab bar at the bottom of the screen.
+// The element is moved out of the header because the header's blur/transform would trap a fixed child.
+const navLinksEl = $('.nav__links');
+const navActionsEl = $('.nav__actions');
+const dockQuery = matchMedia('(max-width: 960px)');
+function dockNav() {
+  if (dockQuery.matches) { document.body.appendChild(navLinksEl); navLinksEl.classList.add('dock'); }
+  else { navActionsEl.before(navLinksEl); navLinksEl.classList.remove('dock'); }
+  placePill();
+}
+dockQuery.addEventListener('change', dockNav);
+dockNav();
 
 /* Nav turns solid after the hero */
 ScrollTrigger.create({

@@ -6,3 +6,4 @@ node_modules
 .env.local
 .vercel
 media-src
+public/owner profile images
