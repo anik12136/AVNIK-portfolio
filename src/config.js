@@ -4,6 +4,11 @@
 // While it is empty, WhatsApp buttons show a short "coming soon" note instead.
 export const WHATSAPP = '';
 
+// Web3Forms access key: contact form messages are delivered to avnikdigital@gmail.com.
+// This key is meant to be public (it only lets people send to that inbox).
+// Change the key at web3forms.com. Leave it empty to fall back to the visitor's email app / WhatsApp.
+export const WEB3FORMS_KEY = '7599e7f4-3e27-4094-a1a8-7be562328aa4';
+
 // Work cards. The first 6 sit in the "Every ad needs a place to land" wheel;
 // clicking one plays its video in a pop-up player.
 //

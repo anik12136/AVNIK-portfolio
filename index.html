@@ -309,6 +309,8 @@
             <textarea id="f-msg" name="message" rows="3" required data-i18n-ph="form.msg.ph" placeholder="What you sell, who buys it, and a link to your page"></textarea>
             <p class="field__err" id="f-msg-err" data-err="form.err.msg"></p>
           </div>
+          <!-- Honeypot: hidden from people, bots fill it in and get ignored -->
+          <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form__foot">
             <button class="btn" type="submit" data-i18n="form.send">Send message</button>
             <p class="form__status" id="formStatus" role="status"></p>

@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { applyLang, getLang, t } from './i18n.js';
-import { WHATSAPP, WORK, SERVICES } from './config.js';
+import { WHATSAPP, WEB3FORMS_KEY, WORK, SERVICES } from './config.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -400,8 +400,8 @@ new IntersectionObserver(([entry]) => {
 }).observe(heroVideo);
 
 /* ---------- Contact form ----------
-   No server yet: the form opens the visitor's WhatsApp (if a number is set in config.js)
-   or their email app, with everything they typed already filled in. */
+   Sent through Web3Forms straight to avnikdigital@gmail.com (key in config.js).
+   Without a key it opens the visitor's WhatsApp or email app with the message filled in. */
 const form = $('#contactForm');
 const status = $('#formStatus');
 function showErr(input, key) {
@@ -412,7 +412,7 @@ function showErr(input, key) {
   err.textContent = key ? t(key, lang) : '';
   err.classList.toggle('show', Boolean(key));
 }
-form.addEventListener('submit', (e) => {
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = form.elements;
   const name = f.name.value.trim();
@@ -436,6 +436,42 @@ form.addEventListener('submit', (e) => {
     message,
   ].filter((line) => line !== 0).join('\n');
 
+  status.classList.remove('ok', 'bad');
+  if (WEB3FORMS_KEY) {
+    if (form.elements.botcheck.checked) return; // honeypot: only bots tick the hidden box
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = t('form.sending', lang);
+    status.textContent = '';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `New enquiry from ${name} (AVNIK website)`,
+          from_name: 'AVNIK Solution website',
+          replyto: email,
+          name, email, phone,
+          services: services.join(', ') || '-',
+          message,
+          language: lang,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || res.status);
+      form.reset();
+      status.textContent = t('form.ok.sent', lang);
+      status.classList.add('ok');
+    } catch (err) {
+      status.textContent = t('form.err.send', lang);
+      status.classList.add('bad');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = t('form.send', lang);
+    }
+    return;
+  }
   if (WHATSAPP) {
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
     status.textContent = t('form.ok.wa', lang);

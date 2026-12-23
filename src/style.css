@@ -607,6 +607,8 @@ h1, h2, h3, p { margin: 0; }
 .form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .form__foot .btn { border: 0; cursor: pointer; font-family: inherit; padding: 12px 22px; }
 .form__status { font-size: var(--fs-sm); color: var(--lilac); max-width: 40ch; }
+.form__status.bad { color: #ff9db4; }
+.form__foot .btn:disabled { opacity: .65; cursor: progress; }
 
 /* ===== Footer ===== */
 .footer {
