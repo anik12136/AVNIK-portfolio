@@ -1,0 +1,12 @@
+.vercel
+.env*
+
+# dependencies and build output
+node_modules
+dist
+
+# not part of the site: design reference (another agency's work) and original video export
+reference
+media-src
+
+.DS_Store

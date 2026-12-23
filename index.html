@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVNIK Solution · Ad content, video editing, landing pages</title>
+  <meta name="description" content="AVNIK Solution makes ad videos, edits footage and builds landing pages for online brands. Dhaka, Bangladesh." />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,300..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="nav__brand" href="#top" aria-label="AVNIK Solution home">
+      <img src="/logo.png" alt="" width="40" height="40" />
+      <span>AVNIK <em>Solution</em></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#packages" data-i18n="nav.packages">Packages</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="lang" type="button" id="langToggle" aria-label="Switch language">
+        <span data-lang="en">EN</span><span data-lang="bn">বাং</span>
+      </button>
+      <a class="btn btn--small" href="#contact" data-i18n="nav.contact">Contact us</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__net" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <div class="hero__media" id="heroMedia">
+          <div class="hero__deck" id="heroDeck" aria-hidden="true"></div>
+          <div class="hero__frame" id="heroFrame">
+            <!-- Intro video. Mobile gets the lighter 540p file. Original is kept in /media-src (not deployed). -->
+            <video id="heroVideo" muted loop playsinline preload="auto" poster="/video/hero-poster.jpg" data-i18n-aria="hero.videoLabel" aria-label="AVNIK Solution intro video">
+              <source src="/video/hero-540.mp4" type="video/mp4" media="(max-width: 760px)" />
+              <source src="/video/hero-720.mp4" type="video/mp4" />
+            </video>
+            <button class="hero__sound" id="heroSound" type="button">
+              <span class="hero__sound-icon" aria-hidden="true"></span>
+              <span data-i18n="hero.watch">Watch with sound</span>
+            </button>
+          </div>
+        </div>
+        <div class="hero__copy">
+          <ul class="hero__facts">
+            <li data-i18n="hero.fact1">Editor and developer on one team</li>
+            <li data-i18n="hero.fact2">From Dhaka, for brands anywhere</li>
+          </ul>
+          <h1 class="hero__title" id="heroTitle">
+            <span class="line"><span data-i18n="hero.l1">Videos</span></span>
+            <span class="line line--dim"><span data-i18n="hero.l2">and pages</span></span>
+            <span class="line"><span data-i18n="hero.l3">that sell</span></span>
+          </h1>
+          <p class="hero__sub" data-i18n="hero.sub">We make ad videos, edit your footage, and build the landing page your ad sends people to. One team, from first frame to order button.</p>
+          <div class="hero__cta">
+            <a class="btn js-wa" href="#contact" data-i18n="cta.whatsapp">Message us on WhatsApp</a>
+            <a class="link" href="#packages" data-i18n="cta.packages">See packages</a>
+          </div>
+        </div>
+      </div>
+      <svg class="drip" id="drip" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 H1440 V60 C1400,60 1395,150 1360,150 C1325,150 1330,70 1290,70 C1250,70 1255,210 1210,210 C1165,210 1175,80 1130,80 C1090,80 1095,120 1060,120 C1025,120 1030,60 990,60 C950,60 955,190 905,190 C855,190 870,70 820,70 C780,70 785,130 745,130 C705,130 710,60 670,60 C630,60 640,230 590,230 C540,230 555,80 505,80 C465,80 470,140 430,140 C390,140 395,60 355,60 C315,60 320,175 275,175 C230,175 245,75 200,75 C160,75 165,120 125,120 C85,120 90,60 50,60 C25,60 20,95 0,95 Z" />
+      </svg>
+    </section>
+
+    <!-- WHEEL / WORK -->
+    <section class="wheel" id="work" aria-labelledby="wheelTitle">
+      <div class="wheel__pin">
+        <p class="wheel__side wheel__side--l" data-i18n="wheel.left">Ad content</p>
+        <p class="wheel__side wheel__side--r" data-i18n="wheel.right">Landing pages</p>
+        <h2 class="wheel__title" id="wheelTitle" data-i18n="wheel.title">Every ad needs a place to land</h2>
+        <div class="wheel__stage" id="wheelStage">
+          <div class="wheel__hub" aria-hidden="true">
+            <img src="/logo.png" alt="" />
+          </div>
+        </div>
+        <p class="wheel__note" data-i18n="wheel.note">Sample slots. Our own client work goes here as projects finish.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services" aria-labelledby="servicesTitle">
+      <h2 class="h2" id="servicesTitle" data-i18n="services.title">What we make</h2>
+      <div class="services__list">
+        <article class="service">
+          <h3 data-i18n="services.s1.t">Ad content</h3>
+          <p data-i18n="services.s1.d">Short ads for Facebook, Instagram and TikTok, scripted around one clear reason to buy.</p>
+        </article>
+        <article class="service">
+          <h3 data-i18n="services.s2.t">Video editing</h3>
+          <p data-i18n="services.s2.d">Send raw footage. We cut, color, caption and add sound so people keep watching past the first three seconds.</p>
+        </article>
+        <article class="service">
+          <h3 data-i18n="services.s3.t">Landing pages</h3>
+          <p data-i18n="services.s3.d">A fast one-page site with your offer, proof and an order or WhatsApp button, built to match your ad.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMPARE -->
+    <section class="compare" aria-labelledby="compareTitle">
+      <div class="compare__frame">
+        <div class="compare__visual" aria-hidden="true">
+          <div class="compare__orbit"></div>
+          <img class="compare__mark" id="compareMark" src="/logo.png" alt="" />
+        </div>
+        <div class="compare__body">
+          <h2 class="compare__title" id="compareTitle">
+            <span class="dim" data-i18n="compare.t1">More than an editor.</span>
+            <span data-i18n="compare.t2">See the difference.</span>
+          </h2>
+          <table class="compare__table">
+            <thead>
+              <tr>
+                <th scope="col" class="sr" data-i18n="compare.what">What you get</th>
+                <th scope="col">AVNIK</th>
+                <th scope="col" data-i18n="compare.other">Hiring separately</th>
+              </tr>
+            </thead>
+            <tbody id="compareRows">
+              <tr><th scope="row" data-i18n="compare.r1">Video and page made to match</th><td><span class="yes" aria-label="Yes"></span></td><td><span class="no" aria-label="No"></span></td></tr>
+              <tr><th scope="row" data-i18n="compare.r2">One contact for everything</th><td><span class="yes" aria-label="Yes"></span></td><td><span class="no" aria-label="No"></span></td></tr>
+              <tr><th scope="row" data-i18n="compare.r3">Script written before editing</th><td><span class="yes" aria-label="Yes"></span></td><td><span class="no" aria-label="No"></span></td></tr>
+              <tr><th scope="row" data-i18n="compare.r4">Page changes without a second team</th><td><span class="yes" aria-label="Yes"></span></td><td><span class="no" aria-label="No"></span></td></tr>
+              <tr><th scope="row" data-i18n="compare.r5">Weekly ad report on monthly plans</th><td><span class="yes" aria-label="Yes"></span></td><td><span class="no" aria-label="No"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATEMENT -->
+    <section class="statement" aria-label="How we think">
+      <div class="statement__pin">
+        <div class="statement__float" id="statementFloat" aria-hidden="true"></div>
+        <p class="statement__text" id="statementText" data-i18n="statement">We don't promise viral. We plan each video around who buys, why they buy, and where they click next. Then we build that next page too.</p>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process" id="process" aria-labelledby="processTitle">
+      <div class="process__pin">
+      <h2 class="h2" id="processTitle" data-i18n="process.title">How a project runs</h2>
+      <div class="process__body" id="processBody">
+        <div class="process__track" aria-hidden="true"><span class="process__fill"></span><span class="process__dot"></span></div>
+        <ol class="process__steps">
+          <li class="step">
+            <div class="step__head">
+              <span class="step__num">1</span>
+              <svg class="step__icon" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="100" d="M14 6h8l4 10-5 3a22 22 0 0 0 8 8l3-5 10 4v8a4 4 0 0 1-4 4C21 38 10 27 10 10a4 4 0 0 1 4-4z"/></svg>
+            </div>
+            <h3 data-i18n="process.p1.t">Call</h3><p data-i18n="process.p1.d">A 15-minute call about your product, your buyer and your budget.</p>
+          </li>
+          <li class="step">
+            <div class="step__head">
+              <span class="step__num">2</span>
+              <svg class="step__icon" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="100" d="M12 4h17l9 9v31H12zM29 4v9h9M18 24h14M18 31h14M18 38h8"/></svg>
+            </div>
+            <h3 data-i18n="process.p2.t">Proposal and advance</h3><p data-i18n="process.p2.d">Written scope, timeline and price. Work starts after a 50% advance.</p>
+          </li>
+          <li class="step">
+            <div class="step__head">
+              <span class="step__num">3</span>
+              <svg class="step__icon" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="100" d="M6 10h36v28H6zM20 17v14l11-7zM6 16h36"/></svg>
+            </div>
+            <h3 data-i18n="process.p3.t">Make and revise</h3><p data-i18n="process.p3.d">Script, edit and page. Revisions as your package allows.</p>
+          </li>
+          <li class="step">
+            <div class="step__head">
+              <span class="step__num">4</span>
+              <svg class="step__icon" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="100" d="M24 4C14 12 12 22 14 32h20c2-10 0-20-10-28zM14 32l-6 8h10M34 32l6 8H30M24 16a4 4 0 1 0 0 .1"/></svg>
+            </div>
+            <h3 data-i18n="process.p4.t">Deliver</h3><p data-i18n="process.p4.d">Final files and the live page, handed over after the remaining payment.</p>
+          </li>
+        </ol>
+      </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="packages" id="packages" aria-labelledby="packagesTitle">
+      <div class="packages__head">
+        <h2 class="h2" id="packagesTitle" data-i18n="packages.title">Packages</h2>
+        <p class="packages__note" data-i18n="packages.note">Prices in BDT. Your ad budget is paid by you, directly to the platform, separate from our fee.</p>
+      </div>
+      <div class="packages__grid">
+        <article class="pkg">
+          <h3 data-i18n="pkg.starter.t">Starter</h3>
+          <p class="pkg__for" data-i18n="pkg.starter.for">For a page that needs fresh content.</p>
+          <p class="pkg__price">৳5,000–8,000</p>
+          <ul>
+            <li data-i18n="pkg.starter.i1">4 short video edits</li>
+            <li data-i18n="pkg.starter.i2">1 round of revisions</li>
+          </ul>
+          <a class="btn btn--ghost js-wa" href="#contact" data-i18n="pkg.ask">Ask about this package</a>
+        </article>
+        <article class="pkg pkg--main">
+          <p class="pkg__flag" data-i18n="pkg.growth.flag">Our main offer</p>
+          <h3 data-i18n="pkg.growth.t">Growth</h3>
+          <p class="pkg__for" data-i18n="pkg.growth.for">An ad and the page it sends buyers to.</p>
+          <p class="pkg__price">৳15,000–22,000</p>
+          <ul>
+            <li data-i18n="pkg.growth.i1">1 landing page</li>
+            <li data-i18n="pkg.growth.i2">4 ad videos</li>
+            <li data-i18n="pkg.growth.i3">2 rounds of revisions</li>
+          </ul>
+          <a class="btn js-wa" href="#contact" data-i18n="pkg.ask">Ask about this package</a>
+        </article>
+        <article class="pkg">
+          <h3 data-i18n="pkg.scale.t">Scale</h3>
+          <p class="pkg__for" data-i18n="pkg.scale.for">Monthly content and ads for growing brands.</p>
+          <p class="pkg__price">৳25,000–35,000<small data-i18n="pkg.month">/month</small></p>
+          <ul>
+            <li data-i18n="pkg.scale.i1">8 videos a month</li>
+            <li data-i18n="pkg.scale.i2">Landing page updates</li>
+            <li data-i18n="pkg.scale.i3">Facebook ad setup and weekly report</li>
+          </ul>
+          <a class="btn btn--ghost js-wa" href="#contact" data-i18n="pkg.ask">Ask about this package</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="team" aria-labelledby="teamTitle">
+      <h2 class="h2" id="teamTitle" data-i18n="team.title">Who you'll work with</h2>
+      <!-- To use real photos: put files in /public/team/ and change each src below (portrait 4:5 works best). -->
+      <div class="team__list">
+        <article class="member">
+          <div class="member__photo">
+            <img src="/team/placeholder.svg" alt="Avik Shaha" width="480" height="600" loading="lazy" />
+          </div>
+          <div>
+            <h3>Avik Shaha</h3>
+            <p data-i18n="team.avik">Video editor, graphic designer and content creator</p>
+          </div>
+        </article>
+        <article class="member">
+          <div class="member__photo">
+            <img src="/team/placeholder.svg" alt="Anik Biswas" width="480" height="600" loading="lazy" />
+          </div>
+          <div>
+            <h3>Anik Biswas</h3>
+            <p data-i18n="team.anik">Software engineer and full-stack developer</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="contact__inner">
+        <div class="contact__intro">
+          <h2 class="contact__title" id="contactTitle" data-i18n="contact.title">Tell us what you sell</h2>
+          <p class="contact__sub" data-i18n="contact.sub">Send a message with your product and a link to your page. We'll suggest a package that fits.</p>
+          <ul class="contact__ways">
+            <li><a class="btn js-wa" href="#" data-i18n="cta.whatsapp">Message us on WhatsApp</a></li>
+            <li><a class="link" href="mailto:avnikdigital@gmail.com">avnikdigital@gmail.com</a></li>
+            <li><a class="link" href="https://www.facebook.com/share/1E16KE7h4B/" target="_blank" rel="noopener" data-i18n="contact.fb">Facebook page</a></li>
+          </ul>
+        </div>
+
+        <form class="form" id="contactForm" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-name" data-i18n="form.name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required />
+              <p class="field__err" id="f-name-err" data-err="form.err.name"></p>
+            </div>
+            <div class="field">
+              <label for="f-brand" data-i18n="form.brand">Brand or page name</label>
+              <input id="f-brand" name="brand" type="text" autocomplete="organization" />
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-email" data-i18n="form.email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" />
+              <p class="field__err" id="f-email-err" data-err="form.err.contact"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone" data-i18n="form.phone">WhatsApp or phone</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+            </div>
+          </div>
+          <fieldset class="field field--chips">
+            <legend data-i18n="form.service">What do you need?</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="service" value="Ad content" /><span data-i18n="services.s1.t">Ad content</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="Video editing" /><span data-i18n="services.s2.t">Video editing</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="Landing page" /><span data-i18n="services.s3.t">Landing pages</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="Not sure yet" /><span data-i18n="form.unsure">Not sure yet</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="f-budget" data-i18n="form.budget">Budget</label>
+            <select id="f-budget" name="budget">
+              <option value="" data-i18n="form.budget.0">Choose a range</option>
+              <option value="Starter (5,000-8,000 BDT)" data-i18n="form.budget.1">Starter · ৳5,000–8,000</option>
+              <option value="Growth (15,000-22,000 BDT)" data-i18n="form.budget.2">Growth · ৳15,000–22,000</option>
+              <option value="Scale (25,000-35,000 BDT/month)" data-i18n="form.budget.3">Scale · ৳25,000–35,000/month</option>
+              <option value="Custom / foreign client" data-i18n="form.budget.4">Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg" data-i18n="form.msg">About your project</label>
+            <textarea id="f-msg" name="message" rows="4" required data-i18n-ph="form.msg.ph" placeholder="What you sell, who buys it, and a link to your page"></textarea>
+            <p class="field__err" id="f-msg-err" data-err="form.err.msg"></p>
+          </div>
+          <div class="form__foot">
+            <button class="btn" type="submit" data-i18n="form.send">Send message</button>
+            <p class="form__status" id="formStatus" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <img src="/logo.png" alt="" width="56" height="56" />
+      <p data-i18n="footer.line">Ad content, video editing and landing pages. Dhaka, Bangladesh.</p>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#packages" data-i18n="nav.packages">Packages</a>
+      <a href="https://www.facebook.com/share/1E16KE7h4B/" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+    <p class="footer__copy">© 2026 AVNIK Solution</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
